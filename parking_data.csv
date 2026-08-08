@@ -1,0 +1,17 @@
+Day,Hour,OccupiedSlots
+Mon,8,20
+Mon,9,30
+Mon,10,40
+Mon,11,50
+Mon,12,60
+Mon,13,55
+Tue,8,18
+Tue,9,28
+Tue,10,38
+Tue,11,48
+Wed,8,25
+Wed,9,35
+Thu,10,45
+Fri,11,58
+Sat,12,70
+Sun,14,30

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Parking Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="page">
+
+    <header>
+
+        <h1>🚗 Smart Parking Dashboard</h1>
+
+        <p>Predict Parking Slot Availability</p>
+
+    </header>
+
+
+    <!-- INPUT SECTION -->
+
+    <section class="controls">
+
+        <form method="POST">
+
+            <div>
+
+                <label>Select Day</label>
+
+                <select name="day" required>
+
+                    <option value="Mon">Monday</option>
+                    <option value="Tue">Tuesday</option>
+                    <option value="Wed">Wednesday</option>
+                    <option value="Thu">Thursday</option>
+                    <option value="Fri">Friday</option>
+                    <option value="Sat">Saturday</option>
+                    <option value="Sun">Sunday</option>
+
+                </select>
+
+            </div>
+
+
+            <div>
+
+                <label>Select Hour (0-23)</label>
+
+                <input
+                    type="number"
+                    name="hour"
+                    min="0"
+                    max="23"
+                    placeholder="10"
+                    required
+                >
+
+            </div>
+
+
+            <button type="submit">
+
+                🔍 Predict
+
+            </button>
+
+        </form>
+
+    </section>
+
+
+    {% if occupied is not none %}
+
+
+    <!-- RESULT SECTION -->
+
+    <section class="summary">
+
+        <div class="card red">
+
+            <span>🚘</span>
+
+            <div>
+
+                Predicted Occupied Slots
+
+                <strong>{{ occupied }}</strong>
+
+            </div>
+
+        </div>
+
+
+        <div class="card green">
+
+            <span>🚘</span>
+
+            <div>
+
+                Available Slots
+
+                <strong>{{ available }}</strong>
+
+            </div>
+
+        </div>
+
+
+        <div class="card blue">
+
+            <span>🅿️</span>
+
+            <div>
+
+                Total Slots
+
+                <strong>80</strong>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- LEGEND -->
+
+    <div class="legend">
+
+        <span>
+            <i class="legend-box occupied"></i>
+            Occupied
+        </span>
+
+        <span>
+            <i class="legend-box available"></i>
+            Available
+        </span>
+
+    </div>
+
+
+    <!-- PARKING LOT -->
+
+    <section class="parking-area">
+
+        <div class="lot-overlay">
+
+            <div class="slot-grid">
+
+                {% for slot in slots %}
+
+                <div
+                    class="slot
+                    {% if slot == 'Occupied' %}
+                    occupied
+                    {% else %}
+                    available
+                    {% endif %}"
+                >
+
+                    {{ loop.index }}
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    {% endif %}
+
+
+    <footer>
+
+        🚗 Smart Parking System
+        &nbsp; | &nbsp;
+
+        ML Model: Random Forest
+        &nbsp; | &nbsp;
+
+        Total Capacity: 80 Slots
+
+    </footer>
+
+</div>
+
+</body>
+
+</html>
